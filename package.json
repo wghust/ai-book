@@ -1,0 +1,39 @@
+{
+  "name": "book-editor",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:ui": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:ui": "npm run typecheck && vite build",
+    "build": "tauri build --no-bundle",
+    "package:mac": "PATH=\"/usr/bin:/bin:/usr/sbin:/sbin:$PATH\" tauri build --bundles app",
+    "dist:mac": "RUSTFLAGS=\"$RUSTFLAGS --remap-path-prefix=$HOME=/build\" npm run package:mac && bash scripts/package-mac.sh",
+    "test": "vitest run",
+    "test:rust": "cargo test --locked --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.3.0",
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/search": "^6.5.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.44.1",
+    "@lezer/markdown": "^1.4.0",
+    "@tauri-apps/api": "^2.12.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "jsdom": "^25.0.0",
+    "typescript": "~5.8.3",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

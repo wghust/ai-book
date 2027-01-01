@@ -1,0 +1,92 @@
+.room-header { gap:4px; padding-inline:12px; }
+.room-title,.private-contact,.room-row,.room-row button,.room-speaker,.participant,.reply-to,.handoff,.continue-chat,.room-invite-link,.used-skills,.discussion-controls,.bound-model,.private-contact button,.replying {
+  display:flex; align-items:center; gap:6px; min-width:0;
+}
+.room-title { margin-right:auto; padding:5px 6px; border-radius:10px; }
+.room-title svg,.reply-to svg,.private-contact button svg,.used-skills svg,.handoff svg,.bound-model svg { width:13px; height:13px; }
+.room-title svg,.room-speaker small,.room-speaker .reply-to,.handoff,.used-skills,.private-contact small,.discussion-controls small,.room-directory small { color:var(--muted); }
+.room-title:hover:enabled,.private-contact button:hover,.reply-to:hover:enabled,.participant:hover:enabled,.room-row button:hover,.member-strip button:hover:enabled,.bound-model:hover:enabled { background:var(--control); }
+.room-title strong,.room-row small,.room-row b,.member-strip small,.private-contact small,.participant strong,.room-speaker>small,.bound-model span,.replying span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.member-strip {
+  display:flex; align-items:center; flex:none; overflow-x:auto; overscroll-behavior:contain;
+  padding:0 9px 8px; gap:1px; scrollbar-width:thin;
+}
+.member-strip button { flex:1 0 56px; max-width:84px; min-width:0; display:grid; justify-items:center; gap:5px; border-radius:11px; padding:4px 1px; }
+.member-strip small { font-size:11px; line-height:15px; max-width:100%; }
+.member-strip .invite-member { color:var(--link); position:sticky; left:0; background:var(--surface); z-index:1; }
+.invite-member span { display:grid; place-items:center; width:32px; height:32px; background:var(--selected); border-radius:50%; }
+.member-strip .invite-member:hover:enabled { background:var(--paper); }
+.private-contact { padding:3px 17px 13px; gap:9px; }
+.private-contact>div { flex:1; min-width:0; }
+.private-contact strong { font-size:13px; }
+.private-contact small,.room-row small,.room-row b { display:block; margin-top:3px; }
+.private-contact button,.bound-model { color:var(--link); font-size:12px; border-radius:7px; padding:4px 6px; }
+.bound-model { margin:-5px 12px 3px; align-self:start; max-width:calc(100% - 24px); }
+.room-directory h3 { font-size:12px; font-weight:550; color:var(--muted); padding-top:14px; border-top:1px solid var(--rule); }
+.room-row button { padding:8px; gap:9px; border-radius:11px; text-align:left; }
+.room-row button:first-child { flex:1; }
+.room-row button[aria-current=page] { background:var(--selected); }
+.room-row button>span:not(.bot-avatar) { min-width:0; }
+.room-row button>svg { color:var(--muted); width:16px; }
+.room-invite-link { padding:10px; color:var(--link); font-size:13px; }
+.chat-pane>.conversation-runtime { margin-top:0; padding:0 11px 5px; }
+.discussion-controls {
+  padding:6px 16px 6px 11px; border-block:1px solid var(--rule); justify-content:space-between;
+  font-size:12px; background:var(--control); flex:none;
+}
+.discussion-controls small { font-size:11px; }
+.discussion-controls .runtime-control { color:var(--link); font-weight:550; }
+.room-speaker { font-size:12px; margin-bottom:6px; }
+.room-speaker>small,.handoff,.used-skills { font-size:11px; }
+.room-speaker .participant { padding:2px 4px 2px 0; border-radius:16px; max-width:62%; }
+.room-speaker .participant:disabled { opacity:1; cursor:default; }
+.room-speaker .reply-to { flex:none; margin-left:auto; padding:4px 5px; border-radius:9px; font-size:11px; gap:3px; }
+.room-speaker .reply-to:hover { color:var(--link); }
+.room-quote { border-left:2px solid var(--tint); font-size:12px; margin:3px 0 7px; padding:3px 0 3px 8px; color:var(--muted); overflow-wrap:anywhere; }
+.replying { justify-content:space-between; margin:7px 0 0; }
+.replying button { padding:0; height:16px; }
+.replying svg { width:14px; height:14px; }
+.used-skills,.handoff { margin-top:8px; overflow-wrap:anywhere; line-height:1.5; }
+.handoff { color:var(--link); }
+.continue-chat { margin:8px auto; border-radius:18px; color:var(--link); background:var(--paper); box-shadow:var(--shadow); font-size:12px; padding:6px 13px; }
+.continue-chat:hover { background:var(--selected); }
+.continue-chat svg { width:15px; }
+.chat-pane .message.user { background:var(--selected); }
+.chat-pane .message-text,.chat-pane .file-result { overflow-wrap:anywhere; }
+.chat-pane .chat-feed { scrollbar-gutter:stable; }
+.chat-pane .chat-compose > [role=alert] { margin:0 0 5px; }
+@container (max-width:305px) {
+  .member-strip { padding-inline:5px; }
+  .member-strip button { flex-basis:calc((100% - 5px) / 5); }
+  .member-strip small { font-size:10px; }
+  .room-header { padding-inline:7px; }
+  .room-header .chat-tool { width:28px; }
+  .room-title { gap:2px; padding-inline:2px; }
+}
+@container assistant-welcome (max-height:220px) {
+  .room-portrait { display:none; }
+  .chat-empty h3 { font-size:14px; }
+}
+@container assistant-welcome (max-height:140px) {
+  .chat-empty:has(.chat-starters button) h3 { display:none; }
+  .chat-starters button { padding:5px 10px; font-size:12px; }
+  .chat-starters { margin-top:0; }
+}
+@media(max-height:580px) {
+  .room-header { height:42px; }
+  .member-strip { padding-bottom:4px; }
+  .member-strip button { gap:2px; }
+  .discussion-controls { padding-block:1px; }
+  .chat-pane>.conversation-runtime { padding-bottom:2px; }
+}
+.discussion-controls small { min-width:0; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+.discussion-controls .runtime-control { flex-shrink:0; }
+.member-strip button.next-member:disabled { opacity:1; }
+.member-strip .next-member small { color:var(--link); }
+.member-strip .next-member .bot-avatar { outline:1.5px dashed var(--tint); outline-offset:2px; }
+.private-contact button { flex:none; white-space:nowrap; }
+.private-contact .invite-from-private { color:var(--link); background:var(--selected); gap:3px; }
+@container (max-width:290px) {
+  .private-contact { gap:5px; padding-inline:10px; }
+  .private-contact button { padding-inline:4px; }
+}

@@ -1,0 +1,33 @@
+.mention-list .mention-head {
+  position: sticky;
+  top: -5px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 6px;
+  background: var(--raised);
+}
+.mention-list .mention-head button {
+  width: auto;
+  color: var(--link);
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.mention-list .mention-head span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mention-list button[role=option] {
+  padding: 6px 9px;
+  scroll-margin-top: 34px;
+}
+.mention-list button[role=option] > svg {
+  width: 24px;
+}
+.mention-list button[role=option] small {
+  margin-top: 2px;
+}
+.mention-list .bot-avatar svg {
+  color: inherit;
+}

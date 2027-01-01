@@ -1,0 +1,82 @@
+.chat-dialog:has(> .runtime-manager) {
+  width:min(438px,90vw);
+  max-width:90vw;
+  max-height:90vh;
+  background:var(--surface);
+}
+.runtime-manager { display:grid; gap:11px; font-size:13px; }
+.runtime-overview,.runtime-main,.runtime-refresh,.runtime-title,.runtime-recover,.runtime-form > div {
+  display:flex; align-items:center; gap:8px;
+}
+.runtime-overview,.runtime-main,.runtime-recover { justify-content:space-between; }
+.runtime-overview strong { font-weight:500; color:var(--muted); }
+.runtime-manager button:not(.runtime-toggle) {
+  font-size:12px; white-space:nowrap; flex:none; padding:6px 12px; border-radius:16px;
+}
+.runtime-manager button:not(.primary,.runtime-toggle) { background:var(--control); }
+.runtime-manager button:not(.primary,.runtime-toggle):hover:enabled { background:var(--selected); }
+.runtime-manager .runtime-refresh svg { width:13px; height:13px; }
+.runtime-list,.runtime-form {
+  border:1px solid var(--hairline); background:var(--paper); border-radius:15px;
+  min-width:0;
+}
+.runtime-row { padding:11px 0; margin-inline:14px; min-width:0; }
+.runtime-row + .runtime-row { border-top:1px solid var(--rule); }
+.runtime-title { min-width:0; flex-wrap:wrap; column-gap:7px; row-gap:2px; }
+.runtime-title strong { font-weight:600; overflow-wrap:anywhere; font-size:14px; }
+.runtime-title small,.runtime-recover small { color:var(--muted); font-size:12px; line-height:1.5; }
+.runtime-toggle {
+  position:relative; flex:none; display:block;
+  padding:0; width:34px; height:21px; border-radius:20px;
+  background:rgba(120,120,128,.34); box-shadow:inset 0 0 0 .5px var(--rule);
+}
+.runtime-toggle::before {
+  content:''; position:absolute; top:2px; left:2px; width:17px; height:17px;
+  border-radius:50%; background:white; box-shadow:0 1px 3px #0002,0 0 0 .5px #0001;
+}
+.runtime-toggle[aria-checked=true] { background:var(--action); }
+.runtime-toggle[aria-checked=true]::before { transform:translateX(13px); }
+.runtime-toggle:focus-visible { outline-offset:2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .runtime-toggle::before { transition:transform .16s ease-out; }
+  .runtime-toggle { transition:background .14s; }
+}
+.runtime-row summary {
+  display:flex; align-items:center; list-style:none; color:var(--muted); font-size:12px; margin-top:2px;
+  line-height:1.6; cursor:pointer; white-space:pre; width:fit-content; max-width:100%;
+}
+.runtime-row summary::-webkit-details-marker { display:none; }
+.runtime-row summary:hover,.runtime-refresh,.runtime-add,.runtime-recover button,.runtime-location button { color:var(--link); }
+.runtime-row summary svg { width:12px; height:12px; margin-left:4px; transform:rotate(-90deg); }
+.runtime-row details[open] summary svg { transform:none; }
+.runtime-state::before {
+  content:''; display:inline-block; width:7px; height:7px; vertical-align:1px; border-radius:50%;
+  background:var(--muted); margin-right:5px;
+}
+.runtime-state.found::before { background:#26ad58; }
+.runtime-state.invalid::before { background:#ed8e16; }
+.runtime-location {
+  display:grid; justify-items:start; gap:8px; background:var(--surface); padding:10px;
+  border-radius:10px; margin-top:8px; font-size:12px;
+}
+.runtime-location code {
+  display:block; margin-top:3px; font:11px/1.45 var(--mono); color:var(--muted); overflow-wrap:anywhere;
+  user-select:text;
+}
+.runtime-recover { margin-top:6px; }
+.runtime-manager .runtime-help,.runtime-manager [role=alert] {
+  margin:0; font-size:12px; line-height:1.55; overflow-wrap:anywhere;
+}
+.runtime-row .runtime-help { margin-top:5px; }
+.runtime-form { display:grid; gap:9px; padding:12px; }
+.runtime-form label { display:grid; gap:5px; font-size:12px; }
+.runtime-form input,.runtime-form select {
+  width:100%; min-width:0; font:inherit; color:var(--text); background:var(--surface);
+  padding:7px 9px; border:1px solid var(--hairline); border-radius:8px;
+}
+.runtime-form > div { justify-content:flex-end; }
+.runtime-manager .runtime-add { justify-self:start; }
+.runtime-manager [role=alert] { color:#bf332b; }
+@media (prefers-color-scheme:dark) {
+  .runtime-manager [role=alert] { color:#ff9d99; }
+}
